@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Thực Hành KHTN 9 — Lên Men Rượu Táo Tự Nhiên (350 ml)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces (Editorial Display/Chem Accent), Be Vietnam Pro (UI & Body), JetBrains Mono (Formulas & Badges) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800;9..144,900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Be Vietnam Pro', 'sans-serif'],
+                        serifDisplay: ['Fraunces', 'Georgia', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        orchard: '#15803D',
+                        amberGold: '#D97706',
+                        crimsonAlert: '#B91C1C',
+                        inkSlate: '#0F172A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F3F7F4;
+            background-image:
+                radial-gradient(at 6% 0%, rgba(21, 128, 61, 0.10) 0px, transparent 48%),
+                radial-gradient(at 94% 3%, rgba(217, 119, 6, 0.10) 0px, transparent 45%),
+                radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.06) 0px, transparent 50%);
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+
+        /* Khung trình chiếu / banner minh họa chuẩn tỷ lệ 19:6 */
+        .ratio-19-6 {
+            aspect-ratio: 19 / 6;
+            width: 100%;
+            min-height: 170px;
+        }
+        @media (min-width: 640px) {
+            .ratio-19-6 {
+                min-height: 215px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .ratio-19-6 {
+                min-height: 255px;
+            }
+        }
+
+        /* Chỉ số dưới công thức hóa học chuẩn xác, không làm lệch chiều cao dòng */
+        .chem-eq sub,
+        .chem-inline sub {
+            font-size: 0.72em;
+            line-height: 0;
+            position: relative;
+            vertical-align: baseline;
+            bottom: -0.24em;
+            font-weight: 700;
+        }
+
+        /* Hiệu ứng chữ chuyển sắc ánh kim / hổ phách & shimmer */
+        .metallic-title {
+            background: linear-gradient(
+                115deg,
+                #064E3B 0%,
+                #15803D 28%,
+                #D97706 54%,
+                #B45309 78%,
+                #065F46 100%
+            );
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: metallicShimmer 6s linear infinite;
+        }
+
+        .amber-glow-text {
+            background: linear-gradient(90deg, #92400E, #D97706, #F59E0B, #B45309);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: metallicShimmer 4.5s ease-in-out infinite;
+        }
+
+        @keyframes metallicShimmer {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-3px);
+            }
+        }
+
+        .float-badge {
+            animation: gentleFloat 3.4s ease-in-out infinite;
+        }
+
+        /* Khung phương trình hóa học phát sáng nhẹ khi rê chuột */
+        .eq-box {
+            transition: transform 0.22s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .eq-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px -6px rgba(21, 128, 61, 0.22), 0 0 0 2px rgba(16, 185, 129, 0.28);
+            border-color: #10B981;
+        }
+
+        .eq-box-danger:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px -6px rgba(185, 28, 28, 0.24), 0 0 0 2px rgba(239, 68, 68, 0.28);
+            border-color: #EF4444;
+        }
+
+        .lab-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 6px 24px -4px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .smooth-btn {
+            transition: all 0.18s ease;
+        }
+        .smooth-btn:active {
+            transform: scale(0.98);
+        }
+
+        .page-fade {
+            animation: pageFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes pageFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media print {
+            body {
+                background: #FFFFFF !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .lab-card {
+                box-shadow: none !important;
+                border-color: #CBD5E1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-200 selection:text-slate-950">
+
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+
+        <!-- THANH ĐIỀU HƯỚNG TRÊN CÙNG & CHUYỂN 5 TRANG BÁO CÁO -->
+        <header class="lab-card rounded-2xl p-3.5 sm:p-5 space-y-3.5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3.5 border-b border-slate-100">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="float-badge w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-700 via-emerald-600 to-amber-600 text-white flex items-center justify-center text-xl shadow-md shrink-0">
+                        <i class="fa-solid fa-flask-vial"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80">
+                                KHTN 9 • Kết nối tri thức
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200/80 font-mono">
+                                Tổng thể tích: 350 ml
+                            </span>
+                            <span class="text-slate-500">Lớp 9/5 • Trường TH-THCS Lê Lợi</span>
+                        </div>
+                        <div class="text-[11px] sm:text-xs font-bold tracking-wide text-slate-500 mt-1">
+                            BÁO CÁO THỰC HÀNH HÓA HỌC • CHỦ ĐỀ:
+                        </div>
+                        <h1 class="metallic-title font-serifDisplay text-lg sm:text-2xl font-extrabold tracking-tight leading-snug">
+                            Lên Men Rượu Tự Nhiên Từ Quả Táo (Không Dùng Men)
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Điều hướng Trước / Chỉ số trang / Tiếp theo -->
+                <div class="flex items-center justify-between sm:justify-end gap-2 no-print">
+                    <button id="btn-prev-page" onclick="prevPage()" class="smooth-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200/80 disabled:opacity-40 disabled:pointer-events-none">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Trước</span>
+                    </button>
+
+                    <span id="page-counter-badge" class="px-3 py-1.5 rounded-xl bg-slate-900 text-amber-300 font-mono text-xs font-bold shadow-sm">
+                        Trang 1 / 5
+                    </span>
+
+                    <button id="btn-next-page" onclick="nextPage()" class="smooth-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-600 text-white shadow-sm disabled:opacity-40 disabled:pointer-events-none">
+                        <span>Tiếp theo</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh tab chuyển nhanh 5 trang -->
+            <nav aria-label="Điều hướng 5 trang báo cáo" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-0.5 no-print">
+                <button id="nav-tab-0" onclick="goToPage(0)" class="smooth-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition"></button>
+                <button id="nav-tab-1" onclick="goToPage(1)" class="smooth-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition"></button>
+                <button id="nav-tab-2" onclick="goToPage(2)" class="smooth-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition"></button>
+                <button id="nav-tab-3" onclick="goToPage(3)" class="smooth-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition"></button>
+                <button id="nav-tab-4" onclick="goToPage(4)" class="smooth-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition"></button>
+            </nav>
+        </header>
+
+        <!-- KHUNG MINH HỌA ĐỒNG BỘ TỶ LỆ 19:6 (SVG ĐỘ PHÂN GIẢI CAO) -->
+        <section aria-label="Khung minh họa 19:6" class="lab-card rounded-2xl overflow-hidden">
+            <div class="ratio-19-6 relative bg-slate-900">
+                <svg id="hero-svg-19-6" viewBox="0 0 1900 600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" class="w-full h-full block">
+                    <!-- Nội dung minh họa 19:6 được render theo từng trang bằng JavaScript -->
+                </svg>
+            </div>
+            <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                <span id="hero-caption-left" class="font-semibold text-slate-800"></span>
+                <span class="text-slate-400 no-print">Mẹo: Dùng phím mũi tên <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-700">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-700">→</kbd> để chuyển nhanh giữa 5 trang.</span>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TRANG 1: TỔNG QUAN & PHÂN CÔNG NHIỆM VỤ (7 THÀNH VIÊN)
+             ===================================================================== -->
+        <main id="page-0" class="page-fade space-y-5">
+            <!-- 4 Thẻ thống kê tổng quan -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="lab-card rounded-2xl p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Đơn vị thực hiện</div>
+                    <div class="font-serifDisplay text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Lớp 9/5 – TH-THCS Lê Lợi</div>
+                    <p class="text-xs text-slate-500 mt-1">Môn Khoa học tự nhiên 9 (Kết nối tri thức)</p>
+                </div>
+                <div class="lab-card rounded-2xl p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Quy mô nhóm</div>
+                    <div class="font-serifDisplay text-2xl font-extrabold text-emerald-700 mt-1">7 Thành viên</div>
+                    <p class="text-xs text-slate-500 mt-1">Trần Phạm Quốc Vượng – Nhóm trưởng</p>
+                </div>
+                <div class="lab-card rounded-2xl p-4 border-amber-200/90 bg-gradient-to-br from-white to-amber-50/40">
+                    <div class="text-xs font-bold uppercase tracking-wider text-amber-700">Tổng thể tích thu hoạch</div>
+                    <div class="amber-glow-text font-serifDisplay text-2xl sm:text-3xl font-black mt-1">350 ml</div>
+                    <p class="text-xs text-slate-600 mt-1">Dịch rượu táo chiết chai nhãn mác trưng bày</p>
+                </div>
+                <div class="lab-card rounded-2xl p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Tiến độ hoàn thành</div>
+                    <div class="font-mono text-2xl font-extrabold text-emerald-700 mt-1">100%</div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mt-2">
+                        <div class="h-full bg-emerald-600 rounded-full" style="width: 100%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mục tiêu & Bảng phân công 7 thành viên -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-4 lab-card rounded-2xl p-5 space-y-3.5">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/70 flex items-center justify-center">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </span>
+                        <h2 class="font-serifDisplay font-bold text-lg text-slate-900">Mục tiêu thực hành</h2>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Thực hiện thí nghiệm <strong class="text-emerald-800">lên men rượu tự nhiên từ quả táo (không dùng men)</strong>, tận dụng hệ nấm men hoang dại (như <em>Saccharomyces</em>) bám sẵn trên vỏ táo tươi chín tự nhiên.
+                    </p>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Thu hoạch và chiết dịch rượu táo với <strong>tổng thể tích 350 ml</strong> để trưng bày báo cáo; đồng thời nắm vững phương trình chính, các phản ứng phụ sinh chất độc (<span class="chem-inline">CH<sub>3</sub>OH</span>, <span class="chem-inline">CH<sub>3</sub>CHO</span>, <span class="chem-inline">CH<sub>3</sub>COOH</span>) và nguyên tắc an toàn.
+                    </p>
+                    <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-950 font-medium">
+                        <strong>Sản phẩm trưng bày:</strong> Chai dịch rượu táo có nhãn mác hoàn chỉnh, <strong>tổng thể tích 350 ml</strong>.
+                    </div>
+                </div>
+
+                <!-- Bảng phân công nhiệm vụ 7 thành viên cập nhật đầy đủ -->
+                <div class="lg:col-span-8 lab-card rounded-2xl p-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/70 flex items-center justify-center">
+                                <i class="fa-solid fa-users-gear"></i>
+                            </span>
+                            <div>
+                                <h2 class="font-serifDisplay font-bold text-lg text-slate-900">1. Bảng phân công nhiệm vụ (Nhóm 7 thành viên)</h2>
+                                <p class="text-xs text-slate-500">Cập nhật đầy đủ vai trò, nhiệm vụ và mức độ hoàn thành của từng thành viên</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+                            Đạt 100%
+                        </span>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                                    <th class="py-2.5 px-3 font-bold rounded-tl-xl w-14">STT</th>
+                                    <th class="py-2.5 px-3 font-bold min-w-[165px]">Họ và tên</th>
+                                    <th class="py-2.5 px-3 font-bold min-w-[155px]">Vai trò</th>
+                                    <th class="py-2.5 px-3 font-bold min-w-[260px]">Nhiệm vụ cụ thể</th>
+                                    <th class="py-2.5 px-3 font-bold rounded-tr-xl text-right w-24">Hoàn thành</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700">
+                                <tr class="bg-emerald-50/40">
+                                    <td class="py-2.5 px-3 font-mono font-bold text-emerald-800">1</td>
+                                    <td class="py-2.5 px-3 font-bold text-slate-900">Trần Phạm Quốc Vượng</td>
+                                    <td class="py-2.5 px-3 font-semibold text-emerald-800">Nhóm trưởng – Điều phối</td>
+                                    <td class="py-2.5 px-3">Lập kế hoạch, phân công công việc, giám sát tiến độ, kiểm tra chất lượng và tổng hợp báo cáo.</td>
+                                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">100%</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-mono font-semibold">2</td>
+                                    <td class="py-2.5 px-3 font-semibold text-slate-900">Huỳnh Thị Diệu Hiền</td>
+                                    <td class="py-2.5 px-3">Chuẩn bị nguyên liệu</td>
+                                    <td class="py-2.5 px-3">Chọn mua táo tươi chín tự nhiên (không dập úng), đường cát trắng; vệ sinh và tiệt trùng hũ đựng.</td>
+                                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">100%</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-mono font-semibold">3</td>
+                                    <td class="py-2.5 px-3 font-semibold text-slate-900">Lê Hoàng Phương Linh</td>
+                                    <td class="py-2.5 px-3">Sơ chế nguyên liệu</td>
+                                    <td class="py-2.5 px-3">Rửa sạch táo bằng nước sạch (giữ vỏ để bảo toàn nấm men tự nhiên), bỏ lõi hạt, thái lát mỏng.</td>
+                                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">100%</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-mono font-semibold">4</td>
+                                    <td class="py-2.5 px-3 font-semibold text-slate-900">Mai Dương Thúy Vy</td>
+                                    <td class="py-2.5 px-3">Phối trộn &amp; Thiết lập ủ</td>
+                                    <td class="py-2.5 px-3">Cân đong tỉ lệ táo – đường chuẩn xác; xếp xen kẽ vào hũ và điều chỉnh độ thoáng khí ban đầu.</td>
+                                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">100%</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-mono font-semibold">5</td>
+                                    <td class="py-2.5 px-3 font-semibold text-slate-900">Lê Ngọc Yến Nhi</td>
+                                    <td class="py-2.5 px-3">Theo dõi nhật ký ủ</td>
+                                    <td class="py-2.5 px-3">Quan sát, đo đạc và ghi chép biến đổi hằng ngày (màu sắc, bọt khí, mùi, độ chua/ngọt) trong 7–14 ngày.</td>
+                                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">100%</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-mono font-semibold">6</td>
+                                    <td class="py-2.5 px-3 font-semibold text-slate-900">Đào Ngọc Khánh Thy</td>
+                                    <td class="py-2.5 px-3">Thu hoạch &amp; Đóng gói</td>
+                                    <td class="py-2.5 px-3">Lọc bã qua rây sạch đúng thời điểm, chiết dịch rượu táo vào chai nhãn mác hoàn chỉnh (<strong>tổng thể tích 350 ml</strong>) để trưng bày.</td>
+                                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">100%</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-mono font-semibold">7</td>
+                                    <td class="py-2.5 px-3 font-semibold text-slate-900">Lê Kiếm Bảo</td>
+                                    <td class="py-2.5 px-3">Thư ký</td>
+                                    <td class="py-2.5 px-3">Hệ thống phương trình hóa học chính – phụ, giải thích cơ chế lên men tự nhiên, ghi chép biên bản và hỗ trợ thuyết trình.</td>
+                                    <td class="py-2.5 px-3 text-right font-mono font-bold text-emerald-700">100%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- =====================================================================
+             TRANG 2: QUY TRÌNH THỰC HÀNH 5 BƯỚC
+             ===================================================================== -->
+        <main id="page-1" class="page-fade hidden space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Bước 1 -->
+                <article class="lab-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-mono text-xs font-bold border border-emerald-200">
+                                BƯỚC 01
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Nguyên liệu &amp; Dụng cụ</span>
+                        </div>
+                        <h3 class="font-serifDisplay font-bold text-lg text-slate-900 mb-2">Chuẩn bị &amp; Tiệt trùng dụng cụ</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Dùng <strong>1,2 – 1,5 kg táo tươi chín đều</strong>, <strong>200g – 250g đường cát trắng</strong> (không dùng men công nghiệp). Hũ thủy tinh, dao, thớt rửa sạch, tráng nước sôi và để khô hoàn toàn.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-emerald-800 font-semibold">
+                        Không dùng men ngoài • Dụng cụ khô ráo
+                    </div>
+                </article>
+
+                <!-- Bước 2 -->
+                <article class="lab-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-mono text-xs font-bold border border-emerald-200">
+                                BƯỚC 02
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Giữ men hoang dại</span>
+                        </div>
+                        <h3 class="font-serifDisplay font-bold text-lg text-slate-900 mb-2">Sơ chế giữ nấm men tự nhiên</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Rửa nhẹ nhàng quả táo bằng nước sạch (<strong>không ngâm nước muối đặc hay chất tẩy rửa mạnh</strong> để giữ lại hệ nấm men hoang dại tự nhiên bám trên vỏ táo). Cắt bỏ cuống, lõi, hạt; thái lát mỏng <strong>0,3 – 0,5 cm</strong> và để ráo.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-amber-800 font-semibold">
+                        Giữ vỏ táo • Thái lát mỏng 0,3 – 0,5 cm
+                    </div>
+                </article>
+
+                <!-- Bước 3 -->
+                <article class="lab-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 font-mono text-xs font-bold border border-emerald-200">
+                                BƯỚC 03
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Xếp lớp &amp; Phủ đường</span>
+                        </div>
+                        <h3 class="font-serifDisplay font-bold text-lg text-slate-900 mb-2">Phối trộn táo và đường</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Xếp xen kẽ một lớp táo – một lớp đường cát trắng vào hũ thủy tinh (<strong>lớp trên cùng phủ kín đường</strong> để hạn chế nấm mốc bề mặt).
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 font-semibold">
+                        Lớp trên phủ kín đường hạn chế mốc
+                    </div>
+                </article>
+
+                <!-- Bước 4 -->
+                <article class="lab-card rounded-2xl p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-mono text-xs font-bold border border-amber-200">
+                                BƯỚC 04
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">25°C – 32°C</span>
+                        </div>
+                        <h3 class="font-serifDisplay font-bold text-lg text-slate-900 mb-2">Ủ lên men tự nhiên</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            <strong>2 – 3 ngày đầu</strong> phủ khăn vải sạch hoặc vặn nắp hờ để nấm men tự nhiên hô hấp hiếu khí nhân sinh khối và thoát khí <span class="chem-inline">CO<sub>2</sub></span>; sau đó đậy kín nắp để chuyển sang <strong>lên men kị khí ở 25°C – 32°C</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 font-semibold">
+                        Thoáng khí ban đầu → Kị khí 25°C – 32°C
+                    </div>
+                </article>
+
+                <!-- Bước 5 -->
+                <article class="lab-card rounded-2xl p-5 flex flex-col justify-between md:col-span-2 lg:col-span-2 bg-gradient-to-br from-white to-emerald-50/35">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-mono text-xs font-bold border border-emerald-300">
+                                BƯỚC 05
+                            </span>
+                            <span class="px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 font-mono text-xs font-bold">
+                                Thu hoạch: 350 ml • 7 – 14 ngày
+                            </span>
+                        </div>
+                        <h3 class="font-serifDisplay font-bold text-lg text-slate-900 mb-2">Theo dõi và thu hoạch (Tổng thể tích 350 ml)</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Sau <strong>7 – 14 ngày</strong> (chậm hơn so với cấy men trực tiếp), khi dịch táo <strong>sủi bọt khí đều, có mùi thơm nồng và vị ngọt cay nhẹ</strong> thì <strong>lọc bỏ bã ngay</strong> để tránh chuyển hóa tiếp thành giấm chua; chiết dịch rượu táo thu hoạch vào chai nhãn mác hoàn chỉnh với <strong>tổng thể tích 350 ml</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-emerald-800 font-bold">
+                        Tổng thể tích sản phẩm thu hoạch: 350 ml • Lọc bã đúng lúc tránh thành giấm chua
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <!-- =====================================================================
+             TRANG 3: PHƯƠNG TRÌNH HÓA HỌC CHÍNH (CHUẨN <sub>)
+             ===================================================================== -->
+        <main id="page-2" class="page-fade hidden space-y-5">
+            <div class="lab-card rounded-2xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Mục 3.1 • Phản ứng tạo ethylic alcohol</span>
+                        <h2 class="metallic-title font-serifDisplay text-xl sm:text-2xl font-extrabold mt-0.5">
+                            Phương trình hóa học chính (Lên men đường tự nhiên thành ethylic alcohol)
+                        </h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+                        Chuẩn hóa học KHTN 9
+                    </span>
+                </div>
+
+                <!-- Khối phương trình chuẩn hóa học với hiệu ứng hover glow -->
+                <div class="space-y-3.5">
+                    <div class="eq-box p-4 sm:p-5 rounded-xl bg-slate-50 border border-slate-200/90 overflow-x-auto">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                            Thủy phân đường đôi thành đường đơn
+                        </div>
+                        <div class="chem-eq font-serifDisplay text-base sm:text-lg lg:text-xl font-bold text-slate-900 whitespace-nowrap">
+                            C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + H<sub>2</sub>O —(enzyme invertase)→ C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glucose) + C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (fructose)
+                        </div>
+                    </div>
+
+                    <div class="eq-box p-4 sm:p-5 rounded-xl bg-emerald-50/75 border border-emerald-200 overflow-x-auto">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 mb-1.5">
+                            Lên men đường đơn tạo ethylic alcohol &amp; khí cacbonic
+                        </div>
+                        <div class="chem-eq font-serifDisplay text-base sm:text-lg lg:text-xl font-extrabold text-emerald-950 whitespace-nowrap">
+                            C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> —(enzyme zymase, nấm men tự nhiên trên vỏ táo)→ 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub>↑
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Giải thích cơ chế lên men tự nhiên không dùng men ngoài -->
+                <div class="p-4 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 leading-relaxed space-y-2">
+                    <div class="font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-microscope text-emerald-700"></i>
+                        <span>Cơ chế lên men tự nhiên khi không dùng men từ bên ngoài</span>
+                    </div>
+                    <p>
+                        Dù không bổ sung men từ bên ngoài, trên lớp vỏ quả táo tươi luôn tồn tại sẵn các chủng nấm men tự nhiên (như <em>Saccharomyces</em>). Khi gặp môi trường giàu đường và nhiệt độ thích hợp, hệ enzyme nội bào của nấm men sẽ xúc tác chuyển hóa đường đôi (saccharose) và đường đơn (glucose, fructose) trong táo thành <strong>ethylic alcohol</strong> (<span class="chem-inline">C<sub>2</sub>H<sub>5</sub>OH</span>) và giải phóng khí <span class="chem-inline">CO<sub>2</sub></span>.
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <!-- =====================================================================
+             TRANG 4: PHƯƠNG TRÌNH PHỤ, CHẤT ĐỘC & RỦI RO KHI KHÔNG DÙNG MEN
+             ===================================================================== -->
+        <main id="page-3" class="page-fade hidden space-y-5">
+            <!-- Cảnh báo an toàn nổi bật -->
+            <div class="p-4 rounded-2xl bg-red-50 border border-red-200 text-red-950 flex items-start gap-3">
+                <span class="w-9 h-9 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+                <div class="text-xs sm:text-sm leading-relaxed">
+                    <strong class="font-extrabold text-red-900">Lưu ý đặc biệt khi lên men không dùng men ngoài:</strong>
+                    Do không cấy men rượu mật độ cao từ đầu và giữ nguyên vỏ/lõi táo giàu pectin, sản phẩm có thể phát sinh các phản ứng phụ làm hỏng vị rượu hoặc tạo chất độc hại (<strong class="chem-inline">CH<sub>3</sub>OH</strong>, <strong class="chem-inline">CH<sub>3</sub>CHO</strong>, <strong class="chem-inline">CH<sub>3</sub>COOH</strong>). Tuyệt đối không tự ý chưng cất rượu thủ công tại nhà.
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- a) Acetic acid -->
+                <article class="lab-card rounded-2xl p-5 space-y-3 border-l-4 border-l-amber-600">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-serifDisplay font-bold text-base sm:text-lg text-slate-900">
+                            a) Phản ứng tạo Acetic acid (Chuyển thành giấm táo – rủi ro cao nhất khi không cấy men)
+                        </h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+                            Rủi ro cao nhất
+                        </span>
+                    </div>
+                    <div class="eq-box p-3.5 rounded-xl bg-slate-50 border border-slate-200 overflow-x-auto">
+                        <div class="chem-eq font-serifDisplay text-base sm:text-lg font-bold text-slate-900 whitespace-nowrap">
+                            C<sub>2</sub>H<sub>5</sub>OH + O<sub>2</sub> —(vi khuẩn acetic tự nhiên)→ CH<sub>3</sub>COOH + H<sub>2</sub>O
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <strong>Giải thích:</strong> Do không cấy men rượu với mật độ cao ngay từ đầu, vi khuẩn acetic trong không khí dễ cạnh tranh phát triển. Nếu hũ ủ hở nắp lâu hoặc thu hoạch muộn, vi khuẩn acetic sẽ oxi hóa ethylic alcohol thành acetic acid (<span class="chem-inline">CH<sub>3</sub>COOH</span>), làm rượu táo mất vị cồn và chuyển sang vị chua gắt (thành giấm táo).
+                    </p>
+                </article>
+
+                <!-- b) Methanol (Chất cực độc) -->
+                <article class="lab-card rounded-2xl p-5 space-y-3 border-l-4 border-l-red-600">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-serifDisplay font-bold text-base sm:text-lg text-red-900">
+                            b) Phản ứng thủy phân Pectin tạo Methylic alcohol – Methanol (Chất cực độc)
+                        </h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-xs font-bold border border-red-300">
+                            Độc thần kinh thị giác
+                        </span>
+                    </div>
+                    <div class="eq-box-danger p-3.5 rounded-xl bg-red-50/65 border border-red-200 overflow-x-auto">
+                        <div class="chem-eq font-serifDisplay text-base sm:text-lg font-bold text-red-950 whitespace-nowrap">
+                            Pectin (trong vỏ và lõi táo) + H<sub>2</sub>O —(enzyme pectinase)→ CH<sub>3</sub>OH + Acid pectic
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <strong>Giải thích &amp; Cảnh báo:</strong> Vì giữ nguyên vỏ táo để lấy men tự nhiên nên lượng pectin trong nguyên liệu cao hơn. Dưới tác dụng của enzyme pectinase tự nhiên, pectin bị thủy phân sinh ra một lượng nhỏ methanol (<span class="chem-inline">CH<sub>3</sub>OH</span>). Methanol là chất cực độc gây tổn thương thần kinh thị giác (mù lòa) và ngộ độc nặng nếu tích tụ hoặc tự ý chưng cất sai kỹ thuật.
+                    </p>
+                </article>
+
+                <!-- c) Acetaldehyde -->
+                <article class="lab-card rounded-2xl p-5 space-y-3 border-l-4 border-l-orange-500">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-serifDisplay font-bold text-base sm:text-lg text-slate-900">
+                            c) Phản ứng oxi hóa không hoàn toàn tạo Acetaldehyde (Chất độc gây đau đầu)
+                        </h3>
+                        <span class="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-800 text-xs font-bold border border-orange-200">
+                            Gây đau đầu, mùi hắc
+                        </span>
+                    </div>
+                    <div class="eq-box-danger p-3.5 rounded-xl bg-slate-50 border border-slate-200 overflow-x-auto">
+                        <div class="chem-eq font-serifDisplay text-base sm:text-lg font-bold text-slate-900 whitespace-nowrap">
+                            2C<sub>2</sub>H<sub>5</sub>OH + O<sub>2</sub> —(t°, xúc tác)→ 2CH<sub>3</sub>CHO + 2H<sub>2</sub>O
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        <strong>Giải thích:</strong> Nhiệt độ ủ quá cao hoặc lên men tạp chất kéo dài làm ethylic alcohol bị oxi hóa không hoàn toàn tạo acetaldehyde (<span class="chem-inline">CH<sub>3</sub>CHO</span>), gây mùi hắc khó chịu, đau đầu và buồn nôn.
+                    </p>
+                </article>
+            </div>
+        </main>
+
+        <!-- =====================================================================
+             TRANG 5: GIẢI THÍCH HIỆN TƯỢNG THỰC NGHIỆM & KẾT LUẬN AN TOÀN
+             ===================================================================== -->
+        <main id="page-4" class="page-fade hidden space-y-5">
+            <!-- 3 Hiện tượng quan sát được -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <article class="lab-card rounded-2xl p-5 space-y-2.5">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold border border-emerald-200">
+                        Hiện tượng 01 • 2 – 4 ngày đầu
+                    </span>
+                    <h3 class="font-serifDisplay font-bold text-lg text-slate-900">
+                        Sủi bọt chậm hơn so với cấy men
+                    </h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Thời gian bắt đầu sủi bọt chậm hơn (sau 2 – 4 ngày mới rõ) vì lượng nấm men tự nhiên trên vỏ táo ban đầu ít, cần thời gian thích nghi và nhân đôi số lượng trước khi lên men mạnh.
+                    </p>
+                </article>
+
+                <article class="lab-card rounded-2xl p-5 space-y-2.5">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+                        Hiện tượng 02 • Thẩm thấu &amp; Khí CO<sub>2</sub>
+                    </span>
+                    <h3 class="font-serifDisplay font-bold text-lg text-slate-900">
+                        Miếng táo teo lại, nổi lên &amp; tiết nước
+                    </h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Đường cát hòa tan tạo áp suất thẩm thấu rút dịch tế bào từ thịt táo ra ngoài; đồng thời bọt khí <span class="chem-inline">CO<sub>2</sub></span> bám vào xơ táo đẩy miếng táo nổi lên bề mặt.
+                    </p>
+                </article>
+
+                <article class="lab-card rounded-2xl p-5 space-y-2.5">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-teal-50 text-teal-800 text-xs font-bold border border-teal-200">
+                        Hiện tượng 03 • Sản phẩm lên men
+                    </span>
+                    <h3 class="font-serifDisplay font-bold text-lg text-slate-900">
+                        Bọt khí sủi tăm &amp; mùi thơm đặc trưng
+                    </h3>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Nấm men phân giải đường tạo ethylic alcohol (<span class="chem-inline">C<sub>2</sub>H<sub>5</sub>OH</span>) và giải phóng khí <span class="chem-inline">CO<sub>2</sub></span>; hương thơm tự nhiên của vỏ táo hòa quyện với rượu tạo mùi đặc trưng.
+                    </p>
+                </article>
+            </div>
+
+            <!-- Bảng tóm tắt an toàn thực hành -->
+            <div class="lab-card rounded-2xl p-5 sm:p-6">
+                <div class="flex items-center gap-2.5 mb-3.5">
+                    <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-serifDisplay font-bold text-lg sm:text-xl text-slate-900">Bảng tóm tắt an toàn thực hành &amp; Kết luận (Tổng thể tích 350 ml)</h3>
+                        <p class="text-xs text-slate-500">Áp dụng cho thí nghiệm KHTN 9 và trưng bày sản phẩm 350 ml tại lớp</p>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-200 bg-slate-50 text-slate-600">
+                                <th class="py-2.5 px-3 font-bold rounded-tl-xl w-48">Hạng mục an toàn</th>
+                                <th class="py-2.5 px-3 font-bold">Quy định / Cách xử lí đúng</th>
+                                <th class="py-2.5 px-3 font-bold rounded-tr-xl w-60">Mục đích bảo vệ</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700">
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold text-slate-900">Vệ sinh dụng cụ &amp; vỏ táo</td>
+                                <td class="py-2.5 px-3">Tráng nước sôi và để khô hũ đựng; rửa nhẹ táo bằng nước sạch, không dùng chất tẩy rửa mạnh hay ngâm muối đặc.</td>
+                                <td class="py-2.5 px-3">Giữ nấm men hoang dại trên vỏ táo, hạn chế vi khuẩn gây hỏng.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold text-slate-900">Kiểm soát nhiệt độ &amp; thu hoạch</td>
+                                <td class="py-2.5 px-3">Giữ ở 25°C – 32°C; lọc bã và chiết chai đạt tổng thể tích <strong>350 ml</strong> sau 7 – 14 ngày đúng thời điểm.</td>
+                                <td class="py-2.5 px-3">Hạn chế sinh acetic acid (giấm chua) và acetaldehyde gây đau đầu.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold text-red-800">Không tự ý chưng cất</td>
+                                <td class="py-2.5 px-3">Chỉ dùng làm báo cáo/trưng bày thí nghiệm học tập (350 ml); tuyệt đối không tự nấu, chưng cất rượu tại nhà.</td>
+                                <td class="py-2.5 px-3 font-semibold text-red-800">Phòng tránh ngộ độc methanol (<span class="chem-inline">CH<sub>3</sub>OH</span>) cực độc.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 px-3 font-bold text-slate-900">An toàn phòng thực hành</td>
+                                <td class="py-2.5 px-3">Thao tác cẩn thận với dao thái lát và hũ thủy tinh; báo ngay giáo viên nếu đổ vỡ hoặc có mùi lạ bất thường.</td>
+                                <td class="py-2.5 px-3">Đảm bảo an toàn cho học sinh trong suốt quá trình làm báo cáo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        // Cấu hình 5 trang báo cáo đồng bộ cho thanh điều hướng và khung minh họa 19:6
+        const PAGES_META = [
+            {
+                shortTab: '1. Tổng quan & Phân công',
+                caption: 'Trang 1/5 • Tổng quan dự án (350 ml) & Phân công 7 thành viên (Lớp 9/5 – TH-THCS Lê Lợi)',
+                svg: `
+                    <defs>
+                        <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#064E3B"/>
+                            <stop offset="55%" stop-color="#065F46"/>
+                            <stop offset="100%" stop-color="#78350F"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="1900" height="600" fill="url(#bg1)"/>
+                    <circle cx="1560" cy="300" r="220" fill="#10B981" opacity="0.14"/>
+                    <circle cx="1710" cy="135" r="120" fill="#F59E0B" opacity="0.18"/>
+
+                    <rect x="85" y="84" width="430" height="44" rx="22" fill="#ECFDF5" opacity="0.16"/>
+                    <text x="112" y="113" fill="#A7F3D0" font-family="'Be Vietnam Pro', sans-serif" font-size="21" font-weight="700">KHTN 9 • KẾT NỐI TRI THỨC • LỚP 9/5</text>
+
+                    <text x="85" y="205" fill="#FFFFFF" font-family="'Fraunces', serif" font-size="52" font-weight="800">LÊN MEN RƯỢU TỰ NHIÊN TỪ QUẢ TÁO</text>
+                    <text x="85" y="266" fill="#FDE68A" font-family="'Fraunces', serif" font-size="33" font-weight="700">(KHÔNG DÙNG MEN) • TỔNG THỂ TÍCH: 350 ML</text>
+
+                    <text x="85" y="340" fill="#E2E8F0" font-family="'Be Vietnam Pro', sans-serif" font-size="24" font-weight="500">Nhóm 7 thành viên • Trưởng nhóm: Trần Phạm Quốc Vượng • Thư ký: Lê Kiếm Bảo</text>
+
+                    <rect x="85" y="395" width="275" height="56" rx="14" fill="#10B981"/>
+                    <text x="222" y="431" text-anchor="middle" fill="#052E16" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700">7 THÀNH VIÊN • 100%</text>
+
+                    <rect x="382" y="395" width="295" height="56" rx="14" fill="#FEF3C7"/>
+                    <text x="529" y="431" text-anchor="middle" fill="#451A03" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700">THU HOẠCH: 350 ML</text>
+
+                    <!-- Minh họa quả táo & chai dịch rượu táo 350 ml bên phải -->
+                    <g transform="translate(1455, 315)">
+                        <ellipse cx="0" cy="145" rx="95" ry="18" fill="#000000" opacity="0.28"/>
+                        <path d="M0 -115 C64 -115 106 -62 106 8 C106 80 62 128 20 128 C8 128 5 121 0 121 C-5 121 -8 128 -20 128 C-62 128 -106 80 -106 8 C-106 -62 -64 -115 0 -115 Z" fill="#EF4444"/>
+                        <path d="M0 -112 L7 -152" stroke="#78350F" stroke-width="12" stroke-linecap="round"/>
+                        <path d="M7 -140 C44 -168 88 -155 96 -122 C60 -105 28 -112 7 -140 Z" fill="#22C55E"/>
+                    </g>
+
+                    <g transform="translate(1685, 305)">
+                        <ellipse cx="0" cy="155" rx="82" ry="16" fill="#000000" opacity="0.3"/>
+                        <!-- Chai 350 ml -->
+                        <rect x="-24" y="-145" width="48" height="42" rx="8" fill="#E2E8F0" stroke="#94A3B8" stroke-width="3"/>
+                        <rect x="-28" y="-154" width="56" height="16" rx="5" fill="#B45309"/>
+                        <path d="M-24 -105 Q-72 -78 -72 -35 L-72 128 Q-72 148 -50 148 L50 148 Q72 148 72 128 L72 -35 Q72 -78 24 -105 Z" fill="#FDE68A" fill-opacity="0.28" stroke="#F8FAFC" stroke-width="4"/>
+                        <path d="M-64 -18 L64 -18 L64 126 Q64 140 48 140 L-48 140 Q-64 140 -64 126 Z" fill="#F59E0B" opacity="0.88"/>
+                        <rect x="-46" y="18" width="92" height="68" rx="10" fill="#FFFBEB"/>
+                        <text x="0" y="48" text-anchor="middle" fill="#78350F" font-family="'Fraunces', serif" font-size="18" font-weight="800">RƯỢU TÁO</text>
+                        <text x="0" y="74" text-anchor="middle" fill="#B45309" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700">350 ml</text>
+                    </g>
+                `
+            },
+            {
+                shortTab: '2. Quy trình 5 bước',
+                caption: 'Trang 2/5 • Quy trình 5 bước lên men tự nhiên & chiết chai tổng thể tích 350 ml',
+                svg: `
+                    <defs>
+                        <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#0F172A"/>
+                            <stop offset="100%" stop-color="#14532D"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="1900" height="600" fill="url(#bg2)"/>
+                    <text x="90" y="92" fill="#86EFAC" font-family="'Fraunces', serif" font-size="25" font-weight="800">QUY TRÌNH THỰC HÀNH LÊN MEN TỰ NHIÊN (5 BƯỚC) • THU HOẠCH 350 ML</text>
+                    <text x="90" y="134" fill="#E2E8F0" font-family="'Be Vietnam Pro', sans-serif" font-size="21">Giữ vỏ táo cho nấm men hoang dại • Ủ thoáng khí 2–3 ngày đầu → Kị khí 25°C–32°C • Thu hoạch 7–14 ngày (350 ml)</text>
+
+                    <line x1="170" y1="265" x2="1730" y2="265" stroke="#4ADE80" stroke-width="6" stroke-dasharray="14 10" opacity="0.55"/>
+
+                    <g transform="translate(170, 265)">
+                        <circle r="54" fill="#16A34A" stroke="#DCFCE7" stroke-width="5"/>
+                        <text y="10" text-anchor="middle" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="30" font-weight="700">B1</text>
+                        <text y="95" text-anchor="middle" fill="#FFFFFF" font-family="'Be Vietnam Pro', sans-serif" font-size="22" font-weight="700">Chuẩn bị &amp; Tiệt trùng</text>
+                        <text y="128" text-anchor="middle" fill="#BBF7D0" font-family="'Be Vietnam Pro', sans-serif" font-size="18">1,2–1,5 kg táo • 200–250g đường</text>
+                    </g>
+
+                    <g transform="translate(560, 265)">
+                        <circle r="54" fill="#16A34A" stroke="#DCFCE7" stroke-width="5"/>
+                        <text y="10" text-anchor="middle" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="30" font-weight="700">B2</text>
+                        <text y="95" text-anchor="middle" fill="#FFFFFF" font-family="'Be Vietnam Pro', sans-serif" font-size="22" font-weight="700">Sơ chế giữ vỏ táo</text>
+                        <text y="128" text-anchor="middle" fill="#BBF7D0" font-family="'Be Vietnam Pro', sans-serif" font-size="18">Lát mỏng 0,3–0,5 cm</text>
+                    </g>
+
+                    <g transform="translate(950, 265)">
+                        <circle r="54" fill="#D97706" stroke="#FEF3C7" stroke-width="5"/>
+                        <text y="10" text-anchor="middle" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="30" font-weight="700">B3</text>
+                        <text y="95" text-anchor="middle" fill="#FFFFFF" font-family="'Be Vietnam Pro', sans-serif" font-size="22" font-weight="700">Xếp xen kẽ &amp; Phủ đường</text>
+                        <text y="128" text-anchor="middle" fill="#FDE68A" font-family="'Be Vietnam Pro', sans-serif" font-size="18">Phủ kín lớp đường trên cùng</text>
+                    </g>
+
+                    <g transform="translate(1340, 265)">
+                        <circle r="54" fill="#0D9488" stroke="#CCFBF1" stroke-width="5"/>
+                        <text y="10" text-anchor="middle" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="30" font-weight="700">B4</text>
+                        <text y="95" text-anchor="middle" fill="#FFFFFF" font-family="'Be Vietnam Pro', sans-serif" font-size="22" font-weight="700">Ủ lên men 25°C – 32°C</text>
+                        <text y="128" text-anchor="middle" fill="#99F6E4" font-family="'Be Vietnam Pro', sans-serif" font-size="18">2–3 ngày hé nắp → Đậy kín</text>
+                    </g>
+
+                    <g transform="translate(1730, 265)">
+                        <circle r="54" fill="#15803D" stroke="#FDE68A" stroke-width="5"/>
+                        <text y="10" text-anchor="middle" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="30" font-weight="700">B5</text>
+                        <text y="95" text-anchor="middle" fill="#FFFFFF" font-family="'Be Vietnam Pro', sans-serif" font-size="22" font-weight="700">Thu hoạch 350 ml</text>
+                        <text y="128" text-anchor="middle" fill="#FDE68A" font-family="'Be Vietnam Pro', sans-serif" font-size="18">7–14 ngày • Lọc bã đúng lúc</text>
+                    </g>
+                `
+            },
+            {
+                shortTab: '3. Phương trình chính',
+                caption: 'Trang 3/5 • Phương trình hóa học chính lên men đường thành ethylic alcohol & CO₂',
+                svg: `
+                    <defs>
+                        <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#0F172A"/>
+                            <stop offset="100%" stop-color="#065F46"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="1900" height="600" fill="url(#bg3)"/>
+                    <text x="90" y="90" fill="#6EE7B7" font-family="'Fraunces', serif" font-size="24" font-weight="800">PHƯƠNG TRÌNH HÓA HỌC CHÍNH • LÊN MEN RƯỢU TỰ NHIÊN (THU HOẠCH 350 ML)</text>
+
+                    <rect x="90" y="122" width="1720" height="176" rx="22" fill="#FFFFFF" opacity="0.08" stroke="#34D399" stroke-width="2"/>
+                    <text x="130" y="178" fill="#A7F3D0" font-family="'Be Vietnam Pro', sans-serif" font-size="20" font-weight="700">Thủy phân đường đôi (Invertase):</text>
+                    <text x="130" y="246" fill="#FFFFFF" font-family="'Fraunces', serif" font-size="34" font-weight="800">C₁₂H₂₂O₁₁ + H₂O  —(enzyme invertase)→  C₆H₁₂O₆ (glucose) + C₆H₁₂O₆ (fructose)</text>
+
+                    <rect x="90" y="328" width="1720" height="186" rx="22" fill="#10B981" opacity="0.16" stroke="#6EE7B7" stroke-width="2.5"/>
+                    <text x="130" y="386" fill="#FDE68A" font-family="'Be Vietnam Pro', sans-serif" font-size="20" font-weight="700">Lên men tạo ethylic alcohol &amp; khí CO₂ (Zymase – nấm men tự nhiên trên vỏ táo):</text>
+                    <text x="130" y="456" fill="#FFFFFF" font-family="'Fraunces', serif" font-size="36" font-weight="800">C₆H₁₂O₆  —(enzyme zymase, nấm men tự nhiên trên vỏ táo)→  2C₂H₅OH + 2CO₂↑</text>
+                `
+            },
+            {
+                shortTab: '4. Phương trình phụ & Độc tố',
+                caption: 'Trang 4/5 • Phản ứng phụ tạo CH₃COOH, CH₃OH (cực độc) và CH₃CHO khi không dùng men',
+                svg: `
+                    <defs>
+                        <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#450A0A"/>
+                            <stop offset="55%" stop-color="#7F1D1D"/>
+                            <stop offset="100%" stop-color="#78350F"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="1900" height="600" fill="url(#bg4)"/>
+                    <text x="90" y="84" fill="#FECACA" font-family="'Fraunces', serif" font-size="24" font-weight="800">CẢNH BÁO PHẢN ỨNG PHỤ &amp; CHẤT ĐỘC KHI KHÔNG DÙNG MEN NGOÀI</text>
+
+                    <rect x="90" y="114" width="1720" height="120" rx="18" fill="#000000" opacity="0.28"/>
+                    <text x="125" y="158" fill="#FDE68A" font-family="'Be Vietnam Pro', sans-serif" font-size="19" font-weight="700">a) Tạo Acetic acid (chuyển thành giấm táo – rủi ro cao nhất):</text>
+                    <text x="125" y="206" fill="#FFFFFF" font-family="'Fraunces', serif" font-size="30" font-weight="700">C₂H₅OH + O₂  —(vi khuẩn acetic tự nhiên)→  CH₃COOH + H₂O</text>
+
+                    <rect x="90" y="252" width="1720" height="120" rx="18" fill="#991B1B" opacity="0.48" stroke="#FCA5A5" stroke-width="2"/>
+                    <text x="125" y="296" fill="#FCA5A5" font-family="'Be Vietnam Pro', sans-serif" font-size="19" font-weight="800">b) Thủy phân Pectin tạo Methanol (CH₃OH – CHẤT CỰC ĐỘC, HẠI THẦN KINH THỊ GIÁC):</text>
+                    <text x="125" y="344" fill="#FFFFFF" font-family="'Fraunces', serif" font-size="29" font-weight="700">Pectin (trong vỏ và lõi táo) + H₂O  —(enzyme pectinase)→  CH₃OH + Acid pectic</text>
+
+                    <rect x="90" y="390" width="1720" height="120" rx="18" fill="#000000" opacity="0.28"/>
+                    <text x="125" y="434" fill="#FDE68A" font-family="'Be Vietnam Pro', sans-serif" font-size="19" font-weight="700">c) Oxi hóa không hoàn toàn tạo Acetaldehyde (CH₃CHO – gây đau đầu, mùi hắc):</text>
+                    <text x="125" y="482" fill="#FFFFFF" font-family="'Fraunces', serif" font-size="30" font-weight="700">2C₂H₅OH + O₂  —(t°, xúc tác)→  2CH₃CHO + 2H₂O</text>
+                `
+            },
+            {
+                shortTab: '5. Hiện tượng & An toàn',
+                caption: 'Trang 5/5 • Giải thích hiện tượng thực nghiệm & Quy tắc an toàn (Sản phẩm 350 ml)',
+                svg: `
+                    <defs>
+                        <linearGradient id="bg5" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#064E3B"/>
+                            <stop offset="100%" stop-color="#0F172A"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="1900" height="600" fill="url(#bg5)"/>
+                    <text x="90" y="94" fill="#A7F3D0" font-family="'Fraunces', serif" font-size="25" font-weight="800">GIẢI THÍCH HIỆN TƯỢNG THỰC NGHIỆM &amp; AN TOÀN THỰC HÀNH</text>
+                    <text x="90" y="140" fill="#F1F5F9" font-family="'Be Vietnam Pro', sans-serif" font-size="22">Sủi bọt chậm sau 2–4 ngày • Táo teo lại &amp; nổi lên do thẩm thấu + bọt CO₂ • Thu hoạch 350 ml an toàn</text>
+
+                    <rect x="90" y="198" width="540" height="288" rx="22" fill="#FFFFFF" opacity="0.09"/>
+                    <text x="125" y="254" fill="#6EE7B7" font-family="'Fraunces', serif" font-size="24" font-weight="800">01. Tốc độ sủi bọt</text>
+                    <text x="125" y="304" fill="#E2E8F0" font-family="'Be Vietnam Pro', sans-serif" font-size="21">Sau 2–4 ngày mới rõ do nấm men</text>
+                    <text x="125" y="339" fill="#E2E8F0" font-family="'Be Vietnam Pro', sans-serif" font-size="21">tự nhiên ban đầu ít, cần nhân đôi</text>
+                    <text x="125" y="374" fill="#E2E8F0" font-family="'Be Vietnam Pro', sans-serif" font-size="21">trước khi lên men mạnh.</text>
+
+                    <rect x="680" y="198" width="540" height="288" rx="22" fill="#FFFFFF" opacity="0.09"/>
+                    <text x="715" y="254" fill="#FDE68A" font-family="'Fraunces', serif" font-size="24" font-weight="800">02. Áp suất thẩm thấu &amp; CO₂</text>
+                    <text x="715" y="304" fill="#E2E8F0" font-family="'Be Vietnam Pro', sans-serif" font-size="21">Đường rút dịch táo làm lát táo</text>
+                    <text x="715" y="339" fill="#E2E8F0" font-family="'Be Vietnam Pro', sans-serif" font-size="21">teo lại; bọt khí CO₂ bám vào xơ</text>
+                    <text x="715" y="374" fill="#E2E8F0" font-family="'Be Vietnam Pro', sans-serif" font-size="21">đẩy miếng táo nổi lên trên.</text>
+
+                    <rect x="1270" y="198" width="540" height="288" rx="22" fill="#FFFFFF" opacity="0.09"/>
+                    <text x="1305" y="254" fill="#99F6E4" font-family="'Fraunces', serif" font-size="24" font-weight="800">03. Sản phẩm 350 ml &amp; An toàn</text>
+                    <text x="1305" y="304" fill="#E2E8F0" font-family="'Be Vietnam Pro', sans-serif" font-size="21">Chiết chai 350 ml có nhãn mác;</text>
+                    <text x="1305" y="339" fill="#E2E8F0" font-family="'Be Vietnam Pro', sans-serif" font-size="21">hương táo đặc trưng. Không tự ý</text>
+                    <text x="1305" y="374" fill="#FCA5A5" font-family="'Be Vietnam Pro', sans-serif" font-size="21" font-weight="700">chưng cất tránh độc tố CH₃OH.</text>
+                `
+            }
+        ];
+
+        let currentPage = 0;
+
+        // Cập nhật giao diện các tab điều hướng 5 trang
+        function renderNavTabs() {
+            PAGES_META.forEach((p, idx) => {
+                const btn = document.getElementById(`nav-tab-${idx}`);
+                if (!btn) return;
+                const active = idx === currentPage;
+                btn.className = active
+                    ? 'smooth-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-700 to-emerald-600 text-white shadow-sm'
+                    : 'smooth-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700';
+                btn.textContent = p.shortTab;
+            });
+        }
+
+        // Chuyển tới trang theo chỉ số (0..4) và cập nhật khung minh họa 19:6
+        function goToPage(index) {
+            if (index < 0 || index >= PAGES_META.length) return;
+            currentPage = index;
+
+            for (let i = 0; i < PAGES_META.length; i++) {
+                const el = document.getElementById(`page-${i}`);
+                if (!el) continue;
+                if (i === currentPage) {
+                    el.classList.remove('hidden');
+                    el.classList.remove('page-fade');
+                    void el.offsetWidth;
+                    el.classList.add('page-fade');
+                } else {
+                    el.classList.add('hidden');
+                }
+            }
+
+            const meta = PAGES_META[currentPage];
+            const svgEl = document.getElementById('hero-svg-19-6');
+            const captionEl = document.getElementById('hero-caption-left');
+            if (svgEl) svgEl.innerHTML = meta.svg;
+            if (captionEl) captionEl.textContent = meta.caption;
+
+            document.getElementById('page-counter-badge').textContent = `Trang ${currentPage + 1} / ${PAGES_META.length}`;
+            document.getElementById('btn-prev-page').disabled = currentPage === 0;
+            document.getElementById('btn-next-page').disabled = currentPage === PAGES_META.length - 1;
+
+            renderNavTabs();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevPage() {
+            goToPage(currentPage - 1);
+        }
+
+        function nextPage() {
+            goToPage(currentPage + 1);
+        }
+
+        // Điều hướng bằng phím mũi tên Trái / Phải
+        document.addEventListener('keydown', (e) => {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+            if (e.key === 'ArrowRight') {
+                nextPage();
+            } else if (e.key === 'ArrowLeft') {
+                prevPage();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            goToPage(0);
+        });
+    </script>
+</body>
+</html>
